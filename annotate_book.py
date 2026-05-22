@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+
 """Annotate extracted book HTML with Kindle highlights and notes."""
 
 from __future__ import annotations
@@ -14,7 +15,8 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
-from bs4 import BeautifulSoup, NavigableString
+from bs4 import BeautifulSoup
+from bs4.element import AttributeValueList, NavigableString
 
 try:
     from rapidfuzz import fuzz
@@ -737,7 +739,7 @@ def combined_note_text(notes: list[dict[str, Any]]) -> str:
 
 def make_highlight_mark(soup: BeautifulSoup, color: str, text: str):
     mark = soup.new_tag("mark")
-    mark["class"] = ["highlight", f"highlight-{color}"]
+    mark["class"] = AttributeValueList(["highlight", f"highlight-{color}"])
     mark.string = text
     return mark
 
@@ -752,12 +754,12 @@ def make_note_details(
     classes = ["annotation-note"]
     if extra_class:
         classes.append(extra_class)
-    details["class"] = classes
+    details["class"] = AttributeValueList(classes)
     summary = soup.new_tag("summary")
     for content in summary_contents:
         summary.append(content)
     body = soup.new_tag("div")
-    body["class"] = ["annotation-note-body"]
+    body["class"] = AttributeValueList(["annotation-note-body"])
     body.string = note_text
     details.append(summary)
     details.append(body)
@@ -768,7 +770,7 @@ def create_segment_nodes(soup: BeautifulSoup, segment: Segment) -> list[Any]:
     nodes: list[Any] = []
     if segment.orphan_notes:
         marker = soup.new_tag("span")
-        marker["class"] = ["orphan-note-label"]
+        marker["class"] = AttributeValueList(["orphan-note-label"])
         marker.string = "note"
         nodes.append(
             make_note_details(
