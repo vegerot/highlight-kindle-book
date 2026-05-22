@@ -735,11 +735,11 @@ def combined_note_text(notes: list[dict[str, Any]]) -> str:
     return "\n\n---\n\n".join(note.get("note") or "" for note in notes)
 
 
-def make_highlight_span(soup: BeautifulSoup, color: str, text: str):
-    span = soup.new_tag("span")
-    span["class"] = ["highlight", f"highlight-{color}"]
-    span.string = text
-    return span
+def make_highlight_mark(soup: BeautifulSoup, color: str, text: str):
+    mark = soup.new_tag("mark")
+    mark["class"] = ["highlight", f"highlight-{color}"]
+    mark.string = text
+    return mark
 
 
 def make_note_details(
@@ -779,7 +779,7 @@ def create_segment_nodes(soup: BeautifulSoup, segment: Segment) -> list[Any]:
             )
         )
 
-    span = make_highlight_span(soup, segment.color, segment.text)
+    span = make_highlight_mark(soup, segment.color, segment.text)
     if segment.attached_notes:
         nodes.append(
             make_note_details(
