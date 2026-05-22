@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/schema#",
+  "type": "object",
+  "properties": {
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "null"
+          },
+          "asin": {
+            "type": "string"
+          },
+          "context": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "deviceType": {
+            "type": "null"
+          },
+          "dsn": {
+            "type": "string"
+          },
+          "end": {
+            "type": "integer"
+          },
+          "guid": {
+            "type": "string"
+          },
+          "highlightColor": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "isSample": {
+            "type": "null"
+          },
+          "modifiedTimestamp": {
+            "type": "integer"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "position": {
+            "type": "integer"
+          },
+          "positionType": {
+            "type": "string"
+          },
+          "start": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "asin",
+          "context",
+          "deviceType",
+          "dsn",
+          "end",
+          "guid",
+          "highlightColor",
+          "isSample",
+          "modifiedTimestamp",
+          "note",
+          "position",
+          "positionType",
+          "start",
+          "type"
+        ]
+      }
+    }
+  },
+  "required": [
+    "annotations"
+  ]
+}
